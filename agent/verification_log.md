@@ -16,7 +16,7 @@ Claims taken from the guided reply in `agent/run_1.md`, each checked against my 
 
 ## Defects found across the two replies
 1. **Baseline (`baseline_run.md`):** it gave generic advice such as "rising middle-class spend" and "warehousing access". None of this is in my data or grounding pack, and it named no district. It was unusable for the decision.
-2. **Guided reply, omission:** it says four districts are "weight-sensitive" but never says which weighting removes which district. I computed it: under `growth`, 1142 drops out; under `literacy`, 1167 drops out; under `digital`, 1125, 1167 and 1210 drop out. A reader cannot act on "borderline" without this.
+2. **Guided reply, omission:** it calls four districts "weight-sensitive" but names a weighting for only one of them (Bhaur, 1210, under digital-heavy weights). It does not say which weighting removes the others. I computed it: under growth, 1142 drops out; under literacy, 1167 drops out; under digital, 1125, 1167 and 1210 drop out. A reader cannot plan the wave-2 districts without this.
 3. **Guided reply, format:** the ten-row table came back as tab-separated text, not a Markdown table.
 
 I found no wrong or invented number in the guided reply: I checked every district id, score and z-score in its table against `outputs/part_c_top10.csv`, and every count against the three results files.
