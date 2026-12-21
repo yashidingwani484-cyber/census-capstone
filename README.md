@@ -1,22 +1,46 @@
-# Census Capstone — India Tier-2 District Launch Shortlist
+# Census Capstone: India Tier-2 Opportunity Map
 
-## Project Overview
-This repository reproduces an end-to-end market-entry analytics workflow to clean simulated Indian district demographic and digital-economy data, diagnose state-level patterns and indicator redundancies, score and stress-test a Top 10 Tier-2 district launch shortlist, and package grounded decision artifacts for leadership review.
+Decision Pack that scores Tier-2 districts for a consumer-brand launch and shortlists ten. All data is synthetic (from `generate_data.py`); no real district, census or company data is used.
 
-## Repository Layout
-* `generate_data.py` — Generates the deterministic synthetic raw CSVs (`data/demographics_raw.csv` and `data/digital_economy_raw.csv`, excluded from git via `.gitignore`).
-* `helpers.py` — Shared data-loading, deduplication, distinct-count, formatting, and regression helper functions.
-* `requirements.txt` — Pinned Python package versions (`pandas`, `numpy`, `scipy`).
-* `code/part_a.py` — Part A data cleaning, state standardization, imputation, inner join, and Tier-2 pool summary script.
-* `code/part_b.py` — Part B state-level comparison table and Pearson correlation analysis across Tier-2 indicators.
-* `code/part_c.py` — Part C z-score standardization, weighted Top 10 Tier-2 ranking, and alternative-weight sensitivity analysis.
-* `outputs/` — Committed plain-text and CSV results (`fingerprint.txt`, `part_a_results.txt`, `part_b_results.txt`, `part_b_state_table.csv`, `part_b_correlation.csv`, `part_c_results.txt`, `part_c_top10.csv`).
-* `docs/` — Written deliverables (`kpi_tree.md`, `data_dictionary.md`, `part_b_findings.md`, `part_c_findings.md`, `chart_spec.md`, `executive_memo.md`).
-* `agent/` — Grounded AI assistant specification (`agent_spec.md`), sourced grounding pack (`grounding_pack.md`), ungrounded vs. grounded transcripts (`baseline_run.md`, `run_1.md`), and verification audit (`verification_log.md`).
+## Run order (from the repository root)
+```bash
+pip install -r requirements.txt
+python3 generate_data.py        # writes data/ (not committed)
+python3 code/part_a.py          # cleaning, fingerprint, outputs/part_a_results.txt
+python3 code/part_b.py          # state table, correlation, outputs/part_b_*
+python3 code/part_c.py          # scores, shortlist, stability, outputs/part_c_*
+```
+Python 3.9+ with pandas, numpy, scipy (versions in `requirements.txt`).
 
-## How to Reproduce Every Output
-Run all commands from the repository root (`census-capstone/`):
+## Fingerprint (also in `outputs/fingerprint.txt`)
+```
+demographics_raw.csv rows = 248
+digital_economy_raw.csv rows = 246
+sum of population_2011 = 375457282
+sum of per_capita_income_inr = 20888529
+```
 
-1. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
+## Headline results
+- 107 Tier-2 districts after cleaning; shortlist of ten led by 1225 Jainagar (score 1.9207).
+- Income is not scored: `corr_internet_income = 0.8077` is above the 0.70 warning level.
+- 6 districts stay in the top ten under all four weightings: 1123; 1130; 1146; 1148; 1150; 1225.
+
+## Why each pinned cleaning rule is reasonable
+1. **Duplicates dropped (12 rows):** an exact copy adds no information and would count a district twice; a blank is different, because the district itself is real.
+2. **Defects counted after dedupe and before any fix:** the counts then describe the raw problem, not the repaired table.
+3. **State standardised (19 spellings to 12):** the same state under several spellings would split groupby results.
+4. **Literacy above 100 replaced by the median of valid values (75.4000):** a value over 100 is impossible; the median is robust to outliers. It was computed on valid values before anything was replaced.
+5. **Blank internet and smartphone filled with the observed mean:** keeps the district in the analysis instead of losing a real row. The means (27.9530, 25.1102) were computed before filling and before the join.
+6. **Inner join:** a district needs both tables to be scored; 10 economy-only rows have no demographics.
+7. **Zero 2021 population dropped (2 rows):** growth cannot be computed from a missing population.
+8. **`growth_pct` derived from the two census counts:** the one growth measure leadership asked for.
+9. **Tier-2 pool only:** the launch decision is about Tier-2 districts.
+
+## Files
+- `code/`: one script per Part. `part_a.py` holds the shared cleaning function, imported by B and C.
+- `outputs/`: every number used anywhere in the pack.
+- `docs/`: KPI tree, data dictionary, findings, chart specification, executive memo.
+- `agent/`: agent specification, grounding pack, baseline and guided runs, verification log.
+
+## AI-help note
+I used an AI assistant to help draft and debug the scripts in `code/` and to draft the wording of the written files. I ran all code myself, checked every number against `outputs/`, and can explain each step. The two assistant runs in `agent/` were done in a free chat assistant.
