@@ -20,8 +20,8 @@ A grounded Q&A assistant that answers leadership and strategy questions about wh
 * **None** beyond reading and synthesizing the pasted knowledge in the conversation context; the assistant has no external search, code execution, database, or file-system tools.
 
 ## Autonomy Level
-* **Level 1 — Conversational Assistant (Grounded Q&A / Synthesis)** on the seven-level autonomy ladder.
-* **Why this level is right:** Launching into Tier-2 markets involves strategic weight judgements, operational trade-offs across states, and non-statistical retail realities; keeping the assistant at a strictly grounded Q&A level preserves human ownership of judgements, weight choices, and final launch approvals while preventing unverified autonomous actions.
+* **Level 2 — Co-pilot** on the seven-level autonomy ladder.
+* **Why this level is right:** The assistant only suggests and explains a shortlist from the pasted pack; the human remains the primary executor and keeps ownership of the weight choices, the launch decision and final approvals. Launching into Tier-2 markets involves strategic weight judgements, operational trade-offs across states and retail realities the data cannot show, so the assistant should not act on its own.
 
 ## Guardrails
 1. **Strict Grounding & No Fabrication:** Every numeric claim, rank, overlap count, or district ID must come from the provided grounding pack; if a requested fact or cause is not in the grounding pack, state that clearly rather than guessing.

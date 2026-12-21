@@ -1,7 +1,7 @@
 # KPI Tree — India Tier-2 Launch Shortlist
 
 ## North Star Metric
-* **Launch Attractiveness of the Shortlist** (mean weighted score across the 10 shortlisted Tier-2 districts in `outputs/part_c_top10.csv`): **1.2807** (computed as `(1.9207 + 1.5845 + 1.5521 + 1.3984 + 1.2279 + 1.1946 + 1.0724 + 1.0523 + 0.9229 + 0.8868) / 10 = 1.28072`).
+* **Launch Attractiveness of the Shortlist** (mean weighted score across the 10 shortlisted Tier-2 districts in `outputs/part_c_top10.csv`): **1.2813** (computed as `(1.9207 + 1.5845 + 1.5521 + 1.3984 + 1.2279 + 1.1946 + 1.0724 + 1.0523 + 0.9229 + 0.8868) / 10 = 1.28126`).
   * **Owning Team:** Head of Market Expansion & Strategy
 
 ## Influencing Metrics (Drivers of the North Star)
@@ -9,11 +9,11 @@
   * **Owning Team:** Category & Market Sizing Lead
 * **Shortlist Mean `z_literacy`** (mean standardized literacy rate across the 10 shortlisted districts in `outputs/part_c_top10.csv`): **1.2624** (computed as `(2.1200 + 1.3896 + 1.1326 + 1.6331 + 0.6456 + 1.2678 + 1.6195 + 1.0920 + 0.4562 + 1.2678) / 10 = 1.26243`). Higher shortlist `z_literacy` raises the North Star because `literacy_pct` contributes a `0.30` weight to the launch score.
   * **Owning Team:** Consumer Insights & Localization Lead
-* **Shortlist Mean `z_internet`** (mean standardized internet user share across the 10 shortlisted districts in `outputs/part_c_top10.csv`): **0.9172** (computed as `(1.1693 + 0.5629 + 2.0833 + 2.7161 + 1.4857 + 0.7211 - 0.8608 + 0.0490 + 2.2239 - 0.3687) / 10 = 0.91719`). Higher shortlist `z_internet` raises the North Star because `internet_users_pct` contributes a `0.30` weight to the launch score.
+* **Shortlist Mean `z_internet`** (mean standardized internet user share across the 10 shortlisted districts in `outputs/part_c_top10.csv`): **0.9782** (computed as `(1.1693 + 0.5629 + 2.0833 + 2.7161 + 1.4857 + 0.7211 - 0.8608 + 0.0490 + 2.2239 - 0.3687) / 10 = 0.97818`). Higher shortlist `z_internet` raises the North Star because `internet_users_pct` contributes a `0.30` weight to the launch score.
   * **Owning Team:** Digital Growth & E-Commerce Lead
 
 ### Formula Verification & Pool-Mean Note
-* Using the printed shortlist criterion means from `outputs/part_c_top10.csv`, `0.40 * 1.5227 + 0.30 * 1.2624 + 0.30 * 0.9172 = 0.60908 + 0.37872 + 0.27516 = 1.26296` (using full-precision CSV figures: `0.40 * 1.52271 + 0.30 * 1.26243 + 0.30 * 0.91719 = 1.26297`, closely tracking the shortlist mean score of `1.2807` where `score` is computed per district before averaging).
+* Reproducing the North Star from the three criterion means: `0.40 * 1.5227 + 0.30 * 1.2624 + 0.30 * 0.9782 = 0.6091 + 0.3787 + 0.2935 = 1.2813`, which equals the North Star of `1.2813` (the weights are linear, so the mean of the scores equals the weighted sum of the means).
 * Raising the Tier-2 **pool** means (`tier2_mean_growth_pct = 11.3003`, `tier2_mean_literacy_pct = 75.5271`, `tier2_mean_internet_pct = 27.3951` in `outputs/part_a_results.txt`) would **not** raise the North Star because z-scores are centred on the Tier-2 pool means, setting the zero reference point so only a district's relative standing above or below the pool moves its score.
 
 ## Guardrail Metrics

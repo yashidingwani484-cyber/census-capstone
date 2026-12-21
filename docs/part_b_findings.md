@@ -10,7 +10,7 @@ In `outputs/part_b_results.txt` and `outputs/part_b_correlation.csv`, the only i
 In `outputs/part_b_results.txt`, `growth_pct` has very low correlation with both `literacy_pct` (`corr_growth_literacy = 0.1664`) and `internet_users_pct` (`corr_growth_internet = -0.0237`), while `literacy_pct` and `internet_users_pct` show moderate correlation (`corr_literacy_internet = 0.4018`) and `literacy_pct` has a modest correlation with income (`corr_literacy_income = 0.3111`). Because `growth_pct` is nearly independent of literacy and internet adoption—and literacy vs. internet adoption are only moderately linked—each adds distinct information rather than repeating the exact same ranking.
 
 ## (d) Lurking Variable Between Literacy and Internet Use
-Higher household income or urban infrastructure could act as a lurking variable that drives both higher literacy and higher internet adoption in a district without literacy itself causing internet use.
+Urbanisation or local infrastructure infrastructure could act as a lurking variable that drives both higher literacy and higher internet adoption in a district without literacy itself causing internet use.
 
 ## (e) Limitation of District Averages for Brand Reach
 A district-level mean averages across the whole Tier-2 district (`districts_Tier_2 = 107` in `outputs/part_a_results.txt`) and can overstate or understate actual consumer reach in the specific towns, neighborhoods, or digital channels where the brand can realistically distribute and acquire shoppers.
